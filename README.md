@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TWIF: the way it fits
 
-## Getting Started
+A concept shop for Nigerian menswear, where the headline is the size guide. Drag the tape to your chest size, the letters stretch to match, and every piece opens in your size.
 
-First, run the development server:
+![The headline "The way it fits" stretched above a tailor's tape set to 46 inches](docs/screenshot.png)
+
+> **Unofficial concept.** I first designed this as a pitch. TWIF did not commission or approve it. The TWIF name and photos belong to TWIF. The prices, sizes and orders are made up, and nothing is for sale.
+
+## What it does
+
+- Remembers your measurements and picks your size on every product
+- Shows where to hold the tape for your chest, waist, shoulders and sleeve
+- Offers made to measure, with your numbers saved on that item in the bag
+- Switches prices between naira and US dollars
+- Runs a full demo checkout that never asks for a card, and never saves or sends what you type
+- Works on phones and by keyboard, and respects reduced-motion settings
+
+## The stretching headline
+
+The headline uses Archivo, a variable font with a width axis. Letter widths don't grow evenly along that axis, so `lib/fit.ts` holds a small table of measured widths. It converts a spot on the tape into the exact font setting, which keeps the end of the headline on the tape's marker.
+
+## Run it
+
+You need Node 22 or newer.
 
 ```bash
+git clone https://github.com/Harziz712/twif.git
+cd twif
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Tests sizing, the bag and prices |
+| `npm run lint` | Checks the code style |
+| `npm run build` | Builds for production |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How it fits together
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/          Pages: home, shop, product, fit, bag, checkout
+components/   Interface pieces
+lib/          Products, sizing, bag maths and saved settings
+public/photos Product photos
+tests/        Unit tests
+```
 
-## Learn More
+To use it for another brand, change `lib/products.ts` and the photos.
 
-To learn more about Next.js, take a look at the following resources:
+## Built with
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js 15, React 19, TypeScript, Tailwind CSS 4 and Vitest.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Designed and built by [HarziizDev](https://github.com/Harziz712).
